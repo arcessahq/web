@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+
+@theme {
+  --color-brand: #ea5f3e;
+  --color-brand-dark: #54251f;
+  --color-ink: #1c1513;
+  --color-heading: #36251f;
+  --color-grey: #828282;
+  --color-grey-dark: #383838;
+  --color-pink: #ffaff4;
+  --color-bg: #f9f8f7;
+  --color-bg-soft: #fcfcfc;
+  --color-bg-warm: #faf8f7;
+  --color-tertiary: #f3f1eb;
+  --color-tertiary-2: #ebe8e4;
+  --color-tertiary-3: #fff7f2;
+  --color-cream: #f3f1eb;
+  --color-secondary: #6b4c51;
+  --color-footer: #43262b;
+  --color-footer-line: #6b4c51;
+
+  --font-display: var(--font-civane), sans-serif;
+  --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-script: var(--font-oooh-baby), cursive;
+
+  --container-site: 1400px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+  line-height: 1.03em;
+}
+
+.bg-grid-tile {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 6%, transparent) 1px, transparent 1px);
+  background-repeat: repeat;
+  background-size: 13px 13px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
