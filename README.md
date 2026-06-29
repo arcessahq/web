@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# Arcessa — Website
 
-First, run the development server:
+The marketing site for **[Arcessa](https://github.com/arcessahq/arcessa)**, the open-source
+control plane for the Model Context Protocol (MCP) and AI agents.
+
+[![Deploy](https://github.com/arcessahq/web/actions/workflows/deploy.yml/badge.svg)](https://github.com/arcessahq/web/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg?logo=next.js)](https://nextjs.org)
+
+**Live:** https://arcessahq.github.io/web · **Product:** [arcessahq/arcessa](https://github.com/arcessahq/arcessa) · **Docs:** https://arcessahq.github.io/docs
+
+</div>
+
+---
+
+A static [Next.js 16](https://nextjs.org) site (App Router, Tailwind v4, TypeScript),
+exported to plain HTML and published to GitHub Pages via GitHub Actions.
+
+## Develop
+
+Requirements: **Node 24+** (`nvm use 24`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build (static export)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build      # static HTML export → ./out
+npx serve out      # preview the production export locally
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The build is fully static (`output: "export"` in `next.config.ts`) — no server runtime.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and publishes
+`out/` to GitHub Pages. Enable it once under **Settings → Pages → Source: GitHub Actions**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The site is served from a project subpath, so the build sets a base path:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Project page** (`arcessahq.github.io/web`): the workflow builds with `PAGES_BASE_PATH=/web`.
+- **Custom domain** (later): set `PAGES_BASE_PATH=""`, update `SITE_URL` in `lib/site.ts`,
+  and add `public/CNAME`. Nothing else changes.
 
-## Deploy on Vercel
+## Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/            # routes: home, enterprise, pricing, blog/[slug], product-pages/[slug], company
+components/     # nav, footer, hero/feature sections, UI primitives
+content/        # typed content (products, posts, pricing)
+lib/site.ts     # canonical site URL + name/description (single source for SEO + JSON-LD)
+public/         # fonts, images, llms.txt
+app/robots.ts   # robots.txt (static)
+app/sitemap.ts  # sitemap.xml (enumerates all routes)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+SEO + agent discoverability is built in: rich metadata, schema.org **JSON-LD**
+(`SoftwareApplication`/`Organization`/`WebSite`), `sitemap.xml`, `robots.txt`, and an
+[`llms.txt`](public/llms.txt) ([llmstxt.org](https://llmstxt.org)) so LLM/agent crawlers can
+parse the project.
+
+## Contributing & license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+This **website** is [MIT-licensed](LICENSE); the **Arcessa product**
+([arcessahq/arcessa](https://github.com/arcessahq/arcessa)) is Apache-2.0.

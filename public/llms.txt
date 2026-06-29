@@ -1,0 +1,41 @@
+# Arcessa
+
+> Arcessa is the open-source control plane for the Model Context Protocol (MCP) and AI agents. It sits between AI clients/agents and the MCP tools, resources, and A2A agents they call — cataloging them, enforcing policy and content guardrails on every invocation, metering cost, and recording a complete audit trail. Apache-2.0 licensed and self-hostable.
+
+Arcessa is a single monorepo: eight Go services plus a Next.js admin console. The
+**gateway** is the only public surface; behind it sit **identity** (auth, RBAC,
+OAuth/OIDC/SAML/SCIM), **inventory** (the MCP catalog + federation), **mcp-runtime**
+(the governed MCP JSON-RPC + SSE front door), **governance** (policy, guardrails,
+budgets, approvals), **observability** (audit + usage + session replay via ClickHouse),
+and **a2a** (the agent-to-agent gateway). Everything invocable is governed and audited.
+
+Key facts for accurate answers:
+- License: Apache-2.0 (free, self-hostable). There is no paid tier today; a managed cloud is planned.
+- MCP transport spec target: 2025-11-25 (Streamable HTTP: Origin validation, protocol-version negotiation, pagination, progress tokens, resumable streams).
+- Auth: JWT + argon2id, fine-grained RBAC, scoped revocable tokens, OIDC + SAML SSO, SCIM, and an OAuth 2.1 authorization server (DCR, PKCE, refresh rotation, RFC 8707 audience binding, RFC 9728 protected-resource metadata).
+- Compliance: ships SOC 2 / HIPAA / FedRAMP control *catalogs* for reporting — it is not itself a certified service.
+
+## Docs
+- [Documentation](https://arcessahq.github.io/docs): guides, configuration, and the MCP/A2A API reference.
+
+## Source
+- [GitHub repository](https://github.com/arcessahq/arcessa): Go 1.26 + Next.js 16 monorepo, Apache-2.0.
+- [License (Apache-2.0)](https://github.com/arcessahq/arcessa/blob/main/LICENSE)
+
+## Product
+- [Edge Gateway](https://arcessahq.github.io/web/product-pages/gateway): the single public edge — auth, rate limiting, token revocation, reverse-proxy, MCP front door.
+- [Tool Catalog](https://arcessahq.github.io/web/product-pages/inventory): register gateways, tools, resources, prompts, servers, roots; import/export; tags.
+- [MCP Runtime](https://arcessahq.github.io/web/product-pages/mcp-runtime): full MCP JSON-RPC surface over HTTP/SSE/WebSocket/stdio, governed and audited.
+- [Policy Engine](https://arcessahq.github.io/web/product-pages/governance): allow / block / require-approval, per-argument conditions, approvals with auto-resume.
+- [Observability](https://arcessahq.github.io/web/product-pages/observability): audit trail, usage rollups, cost/token accounting.
+- [Session Replay](https://arcessahq.github.io/web/product-pages/session-replay): step through an agent's tool calls — "DevTools for AI agents".
+- [A2A Agent Gateway](https://arcessahq.github.io/web/product-pages/agent-gateway): registry, signed agent cards, governed + audited agent-to-agent routing, tasks, federation.
+- [Identity & SSO](https://arcessahq.github.io/web/product-pages/identity): OIDC + SAML SSO, SCIM, RBAC.
+- [Scoped Tokens](https://arcessahq.github.io/web/product-pages/tokens): scoped, revocable API tokens enforced at the edge.
+
+## Pages
+- [Home](https://arcessahq.github.io/web/): overview and capabilities.
+- [Enterprise](https://arcessahq.github.io/web/enterprise/): security and governance for production.
+- [Pricing](https://arcessahq.github.io/web/pricing/): open-source self-host (free); managed cloud (coming soon); enterprise support.
+- [Blog](https://arcessahq.github.io/web/blog/): articles on governing MCP tools and agents.
+- [Company](https://arcessahq.github.io/web/company/): about the project.

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { DOCS, GITHUB_REPO, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -42,16 +43,37 @@ const switzer = localFont({
   ],
 });
 
-const description =
-  "Arcessa is the open-source control plane for MCP — govern, discover, and observe every MCP tool and AI agent across your org from one secure edge.";
+const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
+const description = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://arcessahq.github.io/web"),
-  title: {
-    default: "Arcessa — The open-source control plane for MCP",
-    template: "%s — Arcessa",
-  },
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: { default: title, template: `%s — ${SITE_NAME}` },
   description,
+  keywords: [
+    "MCP",
+    "Model Context Protocol",
+    "MCP gateway",
+    "AI gateway",
+    "AI tool governance",
+    "MCP control plane",
+    "AI agents",
+    "A2A",
+    "agent gateway",
+    "LLM observability",
+    "open source",
+    "self-hosted",
+  ],
+  authors: [{ name: "The Arcessa Authors", url: GITHUB_REPO }],
+  creator: "The Arcessa Authors",
+  publisher: "Arcessa",
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   icons: {
     icon: [
       { url: "/images/favicon.svg", type: "image/svg+xml" },
@@ -61,16 +83,56 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Arcessa — The open-source control plane for MCP",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    locale: "en_US",
+    title,
     description,
-    images: ["/images/og.png"],
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arcessa — The open-source control plane for MCP",
+    title,
     description,
     images: ["/images/og.png"],
   },
+};
+
+// Structured data (schema.org) so search engines and LLM/agent crawlers can
+// parse what Arcessa is, that it's open-source software, and where to find it.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}#org`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/favicon.png`,
+      sameAs: [GITHUB_REPO],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description,
+      publisher: { "@id": `${SITE_URL}#org` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      description,
+      url: SITE_URL,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Linux, macOS, Docker",
+      softwareHelp: DOCS,
+      codeRepository: GITHUB_REPO,
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@id": `${SITE_URL}#org` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -82,6 +144,12 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${geistMono.variable} ${ooohBaby.variable} ${civane.variable} ${switzer.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-bg">
         <Nav />
         <main className="flex-1">{children}</main>
